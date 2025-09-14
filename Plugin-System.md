@@ -27,7 +27,7 @@ app-directory/
 const MyPlugin = {
   name: 'MyPlugin',                    // Unique plugin identifier
   version: '1.0.0',                   // Plugin version
-  canHandle: function(sourceKind, sourceName, context) {
+  canHandle(sourceKind, sourceName, context) {
     // Return true if this plugin should handle the source
     return sourceKind === 'browser_source';
   },
