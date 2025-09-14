@@ -70,26 +70,6 @@ const MyPlugin = {
 
 ## 🔌 Plugin Registration
 
-### Built-in Plugins
-
-```javascript
-// In renderer/logic/handlers/plugins/MyPlugin.js
-(function() {
-  const MyPlugin = {
-    // ... plugin definition ...
-  };
-
-  // Auto-register when loaded
-  if (window.CustomHandlerPlugins) {
-    window.CustomHandlerPlugins.register(MyPlugin);
-  } else {
-    window.addEventListener('customHandlerReady', () => {
-      window.CustomHandlerPlugins.register(MyPlugin);
-    });
-  }
-})();
-```
-
 ### External Plugins
 
 ```javascript
@@ -125,16 +105,6 @@ await window.obsAPI.scenes.change('Scene 1');
 // Log messages to console
 window.uiHelpers?.log('✅ Plugin action completed');
 window.uiHelpers?.log('❌ Plugin error occurred');
-```
-
-### DOM Manipulation
-
-```javascript
-// Create and manipulate DOM elements
-const button = document.createElement('button');
-button.textContent = 'Custom Action';
-button.addEventListener('click', handleClick);
-options.appendChild(button);
 ```
 
 ## 📚 Examples
