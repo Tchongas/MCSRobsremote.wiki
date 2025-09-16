@@ -68,8 +68,6 @@ const MyPlugin = {
 
 # 🔌 Plugin Registration
 
-### External Plugins
-
 ```javascript
 // In plugins/MyPlugin.js
 (function() {
