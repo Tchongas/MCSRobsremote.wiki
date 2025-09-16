@@ -68,7 +68,7 @@ const MyPlugin = {
 
 # 🔌 Plugin Registration
 
-## External Plugins
+### External Plugins
 
 ```javascript
 // In plugins/MyPlugin.js
