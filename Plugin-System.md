@@ -1,15 +1,13 @@
-# Plugin System Documentation
-
-## Overview
+# Overview
 
 The program loads external .js files to make custom source handlers, add to existing ones, change colors, make more complex controls, automate things etc.
 
-### Plugin Types
+## Plugin Types
 
 1. **Built-in Plugins**: Compiled into the app, located in `renderer/logic/handlers/plugins/`
 2. **External Plugins**: User-provided `.js` files in the `plugins/` folder next to the app executable
 
-### Directory Structure
+## Directory Structure
 
 ```
 app-directory/
@@ -19,9 +17,9 @@ app-directory/
     └── TwitchPlugin.js        # User plugin
 ```
 
-## 📋 Plugin Interface
+# 📋 Plugin Interface
 
-### Required Properties
+## Required Properties
 
 ```javascript
 const MyPlugin = {
@@ -43,7 +41,7 @@ const MyPlugin = {
 };
 ```
 
-### Optional Properties
+## Optional Properties
 
 ```javascript
 const MyPlugin = {
@@ -68,9 +66,9 @@ const MyPlugin = {
 };
 ```
 
-## 🔌 Plugin Registration
+# 🔌 Plugin Registration
 
-### External Plugins
+## External Plugins
 
 ```javascript
 // In plugins/MyPlugin.js
@@ -88,9 +86,9 @@ const MyPlugin = {
 })();
 ```
 
-## 🛠️ Available APIs
+# 🛠️ Available APIs
 
-### OBS API Access
+## OBS API Access
 
 ```javascript
 // Access OBS WebSocket functions
@@ -99,7 +97,7 @@ await window.obsAPI.browser.refreshNoCache(sourceName);
 await window.obsAPI.scenes.change('Scene 1');
 ```
 
-### UI Helper Functions
+## UI Helper Functions
 
 ```javascript
 // Log messages to console
@@ -107,9 +105,9 @@ window.uiHelpers?.log('✅ Plugin action completed');
 window.uiHelpers?.log('❌ Plugin error occurred');
 ```
 
-## 📚 Examples
+# 📚 Examples
 
-### Example 1: Simple Button Plugin
+## Example 1: Simple Button Plugin
 
 ```javascript
 (function() {
@@ -153,7 +151,7 @@ window.uiHelpers?.log('❌ Plugin error occurred');
 })();
 ```
 
-### Example 2: YouTube URL Detector
+## Example 2: YouTube URL Detector
 
 ```javascript
 (function() {
@@ -253,7 +251,7 @@ window.uiHelpers?.log('❌ Plugin error occurred');
 })();
 ```
 
-### Example 3: Advanced Media Source Controller
+## Example 3: Advanced Media Source Controller
 
 ```javascript
 (function() {
@@ -383,9 +381,9 @@ window.uiHelpers?.log('❌ Plugin error occurred');
 })();
 ```
 
-## 🔧 Plugin Management API
+# 🔧 Plugin Management API
 
-### Registration Functions
+## Registration Functions
 
 ```javascript
 // Register a plugin
@@ -399,7 +397,7 @@ const plugins = window.CustomHandlerPlugins.getRegisteredPlugins();
 console.log(plugins); // Array of plugin info objects
 ```
 
-### Debugging Functions
+## Debugging Functions
 
 ```javascript
 // Get built-in plugins
@@ -415,21 +413,21 @@ const all = window.CustomHandlerPlugins._allPlugins();
 const pluginDir = window.CustomHandlerPlugins.getPluginDirectory();
 ```
 
-## 🚀 Installation & Usage
+# 🚀 Installation & Usage
 
-### For End Users
+## For End Users
 
 1. **Create Plugin File**: Write your plugin in a `.js` file
 2. **Place in Plugins Folder**: Put the file in the `plugins/` folder next to the app executable
 3. **Restart App**: The plugin will be automatically discovered and loaded
 4. **Hot Reload**: Edit the plugin file and the app will automatically reload
 
-### For Developers
+## For Developers
 
 1. **Built-in Plugins**: Place in `renderer/logic/handlers/plugins/` and include in `index.html`
 2. **External Plugins**: Use the external plugin system for user-installable plugins
 
-## 🔒 Security & Sandboxing
+# 🔒 Security & Sandboxing
 
 External plugins run in a restricted environment with limited API access:
 
@@ -437,9 +435,9 @@ External plugins run in a restricted environment with limited API access:
 - **Blocked**: File system access, network requests, system APIs
 - **Error Isolation**: Plugin failures don't crash the app
 
-## 🐛 Debugging
+# 🐛 Debugging
 
-### Console Logging
+## Console Logging
 
 ```javascript
 // Plugin registration messages
@@ -451,7 +449,7 @@ External plugins run in a restricted environment with limited API access:
 ❌ Plugin MyPlugin failed for SourceName: Error message
 ```
 
-### Debug Commands
+## Debug Commands
 
 ```javascript
 // List all plugins
@@ -464,7 +462,7 @@ window.CustomHandlerPlugins.getPluginDirectory();
 window.CustomHandlerPlugins.loadExternalPlugins();
 ```
 
-## 📝 Best Practices
+# 📝 Best Practices
 
 1. **Use Unique Names**: Ensure plugin names are unique to avoid conflicts
 2. **Error Handling**: Wrap async operations in try-catch blocks
@@ -473,7 +471,7 @@ window.CustomHandlerPlugins.loadExternalPlugins();
 5. **Memory Management**: Clean up event listeners and DOM elements in `cleanup()`
 6. **User Feedback**: Use `window.uiHelpers.log()` to provide user feedback
 
-## 🔄 Hot Reload
+# 🔄 Hot Reload
 
 The system automatically watches the `plugins/` folder for changes:
 
@@ -481,7 +479,7 @@ The system automatically watches the `plugins/` folder for changes:
 - **File Modified**: App reloads to apply changes
 - **File Deleted**: Plugin is unregistered
 
-## 📋 Source Types Reference
+# 📋 Source Types Reference
 
 Common OBS source types you can handle:
 
@@ -493,13 +491,3 @@ Common OBS source types you can handle:
 - `display_capture` - Display capture
 - `game_capture` - Game capture
 - `dshow_input` - Camera/microphone inputs
-
-## 🎯 Plugin Ideas
-
-- **Stream Deck Integration**: Control StreamDeck buttons
-- **Chat Integration**: Twitch/YouTube chat overlays
-- **Social Media**: Twitter/Discord notifications
-- **Analytics**: Stream statistics and metrics
-- **Custom Overlays**: Specialized overlay controls
-- **Hardware Integration**: Control external devices
-- **File Management**: Batch operations on media files
